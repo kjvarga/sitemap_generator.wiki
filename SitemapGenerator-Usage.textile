@@ -2,7 +2,7 @@ Please add your name, site and how many links in your Sitemap, and, if you feel 
 
 <hr>
 
-h3. "Adam Salter":http://github.com/adamsalter, "www.answermyoffice.com":http://www.answermyoffice.com, 72,000 links
+h3. "Adam Salter":http://github.com/adamsalter, "www.answermyoffice.com":http://www.answermyoffice.com, 72,956 links, 2m03s
 
 <pre><code>
 Zipcode.find(:all, :include => :city).each do |z|
