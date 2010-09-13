@@ -1,6 +1,6 @@
 Please add your name, site and how many links in your Sitemap, and, if you feel like it, a small snippet of cool code, showing how SitemapGenerator made your life easier.
 
-<hr>
+----
 
 h3. "Adam Salter":http://github.com/adamsalter, "www.answermyoffice.com":http://www.answermyoffice.com, 72,956 links, 2m03s
 
@@ -9,3 +9,24 @@ Zipcode.find(:all, :include => :city).each do |z|
   sitemap.add zipcode_path(:state => z.city.state, :city => z.city, :zipcode => z)
 end
 </code></pre>
+
+----
+
+h3. "Rob Biedenharn":http://github.com/rab, "stylepath.com":http://stylepath.com/,  23,971 links, 0m57s
+
+<pre><code>
+  Category.find_in_order.each do |category|
+    sitemap.add category_page_path(category), :changefreq => 'daily', :priority => 0.6
+    Product.interesting_from_category(category.id, 0, nil, true).each do |product|
+      sitemap.add details_id_path(product), :changefreq => 'weekly', :priority => 0.5
+    end
+  end
+</code></pre>
+
+And running against a Rails 1.2.2 project. Only a few changes needed:
+
+* Need to provide a String#present? (which was easy since I already had String#nonblank?)
+* Cope with the change from @app/controllers/application.rb@ to @app/controllers/application_controller.rb@ by adding:
+** @require 'app/controllers/application'@ to @lib/sitemap_generator/helper.rb@
+
+----
