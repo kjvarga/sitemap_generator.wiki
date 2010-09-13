@@ -1,0 +1,11 @@
+Please add your name, site and how many links in your Sitemap, and, if you feel like it, a small snippet of cool code, showing how SitemapGenerator made your life easier.
+
+<hr>
+
+h3. "Adam Salter":http://github.com/adamsalter, "www.answermyoffice.com":http://www.answermyoffice.com, 72,000 links
+
+<pre><code>
+Zipcode.find(:all, :include => :city).each do |z|
+  sitemap.add zipcode_path(:state => z.city.state, :city => z.city, :zipcode => z)
+end
+</code></pre>
