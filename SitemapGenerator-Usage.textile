@@ -14,6 +14,8 @@ end
 
 h3. "Rob Biedenharn":http://github.com/rab, "stylepath.com":http://stylepath.com/,  23,971 links, 0m57s
 
+h4. Sitemap stats: 78,645 links, 3m37s
+
 <pre><code>
   Category.find_in_order.each do |category|
     sitemap.add category_page_path(category), :changefreq => 'daily', :priority => 0.6
