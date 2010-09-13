@@ -1,4 +1,4 @@
-Please add your name, site and how many links in your Sitemap, and, if you feel like it, a small snippet of cool code, showing how SitemapGenerator made your life easier.
+Please add your name, site and how many links in your Sitemap, and extra information (e.g. code).
 
 ----
 
@@ -28,5 +28,13 @@ And running against a Rails 1.2.2 project. Only a few changes needed:
 * Need to provide a String#present? (which was easy since I already had String#nonblank?)
 * Cope with the change from @app/controllers/application.rb@ to @app/controllers/application_controller.rb@ by adding:
 ** @require 'app/controllers/application'@ to @lib/sitemap_generator/helper.rb@
+
+----
+
+
+h3. "mattmueller":http://github.com/mattmueller, 1.9 million urls
+
+It took about 2 hours to generate on a very powerful production server without niceing it. If you decide to nice it (we tried at 15) for that sort of load it would take > 8 hours
+
 
 ----
