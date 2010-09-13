@@ -1,1 +1,1 @@
-Welcome to the sitemap_generator_task-plugin wiki!
+[[SitemapGenerator Usage]]: Please add your name, site and how many links in your Sitemap, and, if you feel like it, a small snippet of cool code, showing how SitemapGenerator made your life easier.
