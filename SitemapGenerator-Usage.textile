@@ -12,9 +12,13 @@ end
 
 ----
 
-h3. "Rob Biedenharn":http://github.com/rab, "stylepath.com":http://stylepath.com/,  23,971 links, 0m57s
+h3. "Rob Biedenharn":http://github.com/rab, "stylepath.com":http://stylepath.com/,  4,680,688 links, 2351m44s
 
-h4. Sitemap stats: 78,645 links, 3m37s
+h4. Old: Sitemap stats: 78,645 links, 3m37s
+
+h4. New: Sitemap stats: 4,680,688 links, 2351m44s
+
+(Most of that time is crawling through the database to find the things to which a URL is needed.)
 
 <pre><code>
   Category.find_in_order.each do |category|
