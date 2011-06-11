@@ -42,4 +42,6 @@ In this example we are uploading to S3 using Fog.  (I didn't have any success us
 
 With all that in place, you should be able to run `rake sitemap:refresh` and have your sitemaps generated and uploaded!  If you encounter problems, check the sitemaps in `tmp/` and make sure they look right.  Also make sure that your bucket is made public and check for any response messages from CarrierWave.
 
+After running my test with my bucket 'sitemap-generator' my sitemaps were uploaded to https://s3.amazonaws.com/sitemap-generator/sitemaps/sitemap1.xml.gz and https://s3.amazonaws.com/sitemap-generator/sitemaps/sitemap_index.xml.gz successfully.
+
 And that should be it!  This is still in beta and is not well tested at this time.
