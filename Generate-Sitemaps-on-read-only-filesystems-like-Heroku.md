@@ -5,7 +5,7 @@ Sitemap Generator uses CarrierWave to support uploading to Amazon S3 store, Rack
 # Include the CarrierWave gem
 
     # Gemfile
-    gem 'sitemap_generator'
+    gem 'sitemap_generator', '2.0.1.pre1'  # at time of writing
     gem 'carrierwave'
     gem 'fog' # if you're using S3
 
