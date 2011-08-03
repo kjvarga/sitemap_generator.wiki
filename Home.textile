@@ -1,1 +1,3 @@
-[[SitemapGenerator Usage]]: Please add your name, site and how many links in your Sitemap, and, if you feel like it, a small snippet of cool code, showing how SitemapGenerator made your life easier.
+[[SitemapGenerator Usage]] - Some usage stats
+
+[[Generate Sitemaps on read only filesystems like Heroku]] - Setup SitemapGenerator to upload sitemaps to a remote server

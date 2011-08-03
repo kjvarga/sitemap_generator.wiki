@@ -1,4 +1,6 @@
-Please add your name, site and how many links in your Sitemap, and extra information (e.g. code).
+h1. SitemapGenerator Usage Examples
+
+Please add your name, site and how many links in your Sitemap, and, if you feel like it, a small snippet of cool code, showing how SitemapGenerator made your life easier.
 
 ----
 
