@@ -44,3 +44,7 @@ It took about 2 hours to generate on a very powerful production server without n
 
 
 ----
+
+h3. "openc":http://github.com/openc, 104+million urls for "OpenCorporates":http://opencorporates.com
+
+Takes several days to generate. Runs weekly on worker server (also processes Resque jobs), and then SCP'd to shared folder on app server, which is symlinked from production.
