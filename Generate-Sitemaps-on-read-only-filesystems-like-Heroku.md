@@ -42,7 +42,7 @@ In this example we are uploading to S3 using Fog.  (I didn't have any success us
       config.fog_directory  = 'bucket name'
     end
 
-With all that in place, you should be able to run `rake sitemap:refresh` and have your sitemaps generated and uploaded!  If you encounter problems, check the sitemaps in `tmp/` and make sure they look right.  Also make sure that your bucket is made public and check for any response messages from CarrierWave.
+With all that in place, you should be able to run `rake sitemap:refresh` and have your sitemaps generated and uploaded!  
 
 After running my test with my bucket 'sitemap-generator' my sitemaps were uploaded to https://s3.amazonaws.com/sitemap-generator/sitemaps/sitemap1.xml.gz and https://s3.amazonaws.com/sitemap-generator/sitemaps/sitemap_index.xml.gz successfully.
 
@@ -50,4 +50,23 @@ To make sure that your sitemaps are found by the search engines, include the lin
 
     Sitemap: http://s3.amazonaws.com/sitemap-generator/sitemaps/sitemap_index.xml.gz
 
+
 And that should be it!  This is still in beta and is not well tested at this time.
+
+# Troubleshooting
+If you encounter problems, first check the `tmp/` directory and make sure the sitemap files were generated correctly (matching the rake output).  Then make sure that your S3 bucket is made public and check for any response messages from CarrierWave.
+
+From [Issue #69](https://github.com/kjvarga/sitemap_generator/issues/69) - If you were already using CarrierWave for uploads, make sure to note this line in the `carrierwave.rb` initializer above:
+
+````ruby
+config.storage = :fog
+````
+
+CarrierWave examples commonly set the storage value in the uploader, like this:
+````ruby
+class AvatarUploader < CarrierWave::Uploader::Base
+  storage :fog
+end
+````
+
+However, in order for sitemap uploads to work properly, this value **must be set in the `carrierwave.rb` initializer.**
