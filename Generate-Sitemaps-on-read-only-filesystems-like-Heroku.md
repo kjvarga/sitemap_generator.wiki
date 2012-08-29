@@ -1,4 +1,4 @@
-To generate sitemaps on read-only filesystems (like Heroku) we generate then into a temporary directory (or any directory with write access) and then upload them to a remote server.
+To generate sitemaps on read-only filesystems (like Heroku) we generate them into a temporary directory (or any directory with write access) and then upload them to a remote server.
 
 Sitemap Generator uses CarrierWave to support uploading to Amazon S3 store, Rackspace Cloud Files store, and MongoDB's GridFS...basically whatever CarrierWave supports.
 
