@@ -48,3 +48,9 @@ It took about 2 hours to generate on a very powerful production server without n
 h3. "openc":http://github.com/openc, 104+million urls for "OpenCorporates":http://opencorporates.com
 
 Takes several days to generate. Runs weekly on worker server (also processes Resque jobs), and then SCP'd to shared folder on app server, which is symlinked from production.
+
+----
+
+h3. "Eric Hochberger":http://github.com/ehoch, 300k+ urls for "The Hollywood Gossip":http://www.thehollywoodgossip.com
+
+Since my main sitemap takes too long for Google to process, I take advantage of sitemap_generator's multiple config option.  I generate smaller sitemaps for rapidly changing content such as news.
