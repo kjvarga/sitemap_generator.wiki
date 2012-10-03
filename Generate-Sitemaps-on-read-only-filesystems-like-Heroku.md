@@ -2,7 +2,7 @@ To generate sitemaps on read-only filesystems (like Heroku) we generate them int
 
 Sitemap Generator uses CarrierWave to support uploading to Amazon S3 store, Rackspace Cloud Files store, and MongoDB's GridFS...basically whatever CarrierWave supports.
 
-**Update 2012-07-12**: SitemapGenerator now includes some other adapters which you can use if you prefer not to use CarrierWave.  The **SitemapGenerator::S3Adapter** uses Fog.  You just need to set a few environment variables to configure your S3 key, bucket etc, namely: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, FOG_PROVIDER, FOG_DIRECTORY.  Take a look at [this issue](https://github.com/kjvarga/sitemap_generator/pull/78) for more information.
+**Update 2012-07-12**: SitemapGenerator now includes some other adapters which you can use if you prefer not to use CarrierWave.  The **SitemapGenerator::S3Adapter** uses Fog.  You just need to set a few environment variables to configure your S3 key, bucket etc, namely: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, FOG_PROVIDER, FOG_DIRECTORY.  Take a look at [this issue](https://github.com/kjvarga/sitemap_generator/pull/78) for more information.  The S3Adapter now supports configurable options so you don't have to use environment variables.  The options are: :aws_access_key_id, :aws_secret_access_key, :fog_provider, :fog_directory.  Pass them in when you initialize your adapter.  You can see the code in [this issue](https://github.com/kjvarga/sitemap_generator/pull/89)
 
 # Include the CarrierWave gem
 
