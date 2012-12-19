@@ -1,0 +1,1 @@
+[This gist](https://gist.github.com/4341237) shows how it's possible to setup sitemap generation and use nginx to point identical urls on different domains to a different sitemaps.
