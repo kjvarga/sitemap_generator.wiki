@@ -1,3 +1,5 @@
 [[SitemapGenerator Usage]] - Some usage stats
 
 [[Generate Sitemaps on read only filesystems like Heroku]] - Setup SitemapGenerator to upload sitemaps to a remote server
+
+[[Multilingual setup]] - How to setup sitemap generation on multilingual site on nginx
