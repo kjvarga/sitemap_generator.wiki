@@ -4,6 +4,10 @@ Please add your name, site and how many links in your Sitemap, and, if you feel 
 
 ----
 
+h3. "Bidu Seguros":https://github.com/Bidu, "www.bidu.com.br":https://www.bidu.com.br, 2,525,041 links / 51 sitemaps / 17m23s
+
+----
+
 h3. "Adam Salter":http://github.com/adamsalter, "www.answermyoffice.com":http://www.answermyoffice.com, 72,956 links, 2m03s
 
 <pre><code>
