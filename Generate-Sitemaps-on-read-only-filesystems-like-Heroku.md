@@ -1,17 +1,43 @@
 To generate sitemaps on read-only filesystems (like Heroku) we generate them into a temporary directory (or any directory with write access) and then upload them to a remote server.
 
-Sitemap Generator uses CarrierWave to support uploading to Amazon S3 store, Rackspace Cloud Files store, and MongoDB's GridFS...basically whatever CarrierWave supports.
+# Using Fog
 
-**Update 2012-07-12**: SitemapGenerator now includes some other adapters which you can use if you prefer not to use CarrierWave.  The **SitemapGenerator::S3Adapter** uses Fog.  You just need to set a few environment variables to configure your S3 key, bucket etc, namely: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, FOG_PROVIDER, FOG_DIRECTORY.  Take a look at [this issue](https://github.com/kjvarga/sitemap_generator/pull/78) for more information.  The S3Adapter now supports configurable options so you don't have to use environment variables.  The options are: :aws_access_key_id, :aws_secret_access_key, :fog_provider, :fog_directory.  Pass them in when you initialize your adapter.  You can see the code in [this issue](https://github.com/kjvarga/sitemap_generator/pull/89)
+As of 2012-07-12 SitemapGenerator includes some other adapters which you can use if you prefer not to use CarrierWave.  The **SitemapGenerator::S3Adapter** uses [Fog](https://github.com/fog/fog).  You just need to set a few environment variables to configure your S3 key, bucket etc, namely: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, FOG_PROVIDER, FOG_DIRECTORY.  Take a look at [this issue](https://github.com/kjvarga/sitemap_generator/pull/78) for more information.  The S3Adapter now supports configurable options so you don't have to use environment variables.  The options are: :aws_access_key_id, :aws_secret_access_key, :fog_provider, :fog_directory.  Pass them in when you initialize your adapter.  You can see the code in [this issue](https://github.com/kjvarga/sitemap_generator/pull/89)
 
-# Include the CarrierWave gem
+An easy way to configure Fog is to set these environmental variables:
+```shell
+AWS_ACCESS_KEY_ID=XXX
+AWS_SECRET_ACCESS_KEY=XXX
+FOG_PROVIDER=AWS
+FOG_DIRECTORY=your-bucket
+````
+
+Once you have Fog working, this is all it should take to make SitemapGenerator use it. 
+```ruby
+# Set the host name for URL creation
+SitemapGenerator::Sitemap.default_host = "http://example.com"
+# pick a place safe to write the files
+SitemapGenerator::Sitemap.public_path = 'tmp/'
+# store on S3 using Fog
+SitemapGenerator::Sitemap.adapter = SitemapGenerator::S3Adapter.new
+# inform the map cross-linking where to find the other maps
+SitemapGenerator::Sitemap.sitemaps_host = "http://#{ENV['FOG_DIRECTORY']}.s3.amazonaws.com/"
+# pick a namespace within your bucket to organize your maps
+SitemapGenerator::Sitemap.sitemaps_path = 'sitemaps/'
+````
+
+# Using CarrierWave
+
+SitemapGenerator can use CarrierWave to support uploading to Amazon S3 store, Rackspace Cloud Files store, and MongoDB's GridFS...basically whatever CarrierWave supports.
+
+## Include the CarrierWave gem
 
     # Gemfile
     gem 'sitemap_generator', '2.0.1.pre1'  # at time of writing
     gem 'carrierwave'
     gem 'fog' # if you're using S3
 
-# Configure Sitemap Generator
+## Configure Sitemap Generator
 
 Here is an example sitemap file.  It generates sitemaps into tmp/sitemaps/.  Note that we set the `sitemaps_host` to the hostname of the server that will be hosting our sitemaps.  The full path to the sitemaps then becomes the remote host + the sitemaps path + the sitemap filename.  We set the `adapter` to a `WaveAdapter` which is a `CarrierWave::Uploader::Base`.
 
@@ -25,7 +51,7 @@ Here is an example sitemap file.  It generates sitemaps into tmp/sitemaps/.  Not
       add 'another'
     end
 
-# Configure CarrierWave
+## Configure CarrierWave
 
 In this example we are uploading to S3 using Fog.  (I didn't have any success using the `s3` storage option.)  The `fog_directory` is your S3 bucket name.
 
@@ -53,7 +79,7 @@ To make sure that your sitemaps are found by the search engines, include the lin
 
 And that should be it!  This is still in beta and is not well tested at this time.
 
-# Troubleshooting
+## Troubleshooting
 If you encounter problems, first check the `tmp/` directory and make sure the sitemap files were generated correctly (matching the rake output).  Then make sure that your S3 bucket is made public and check for any response messages from CarrierWave.
 
 From [Issue #69](https://github.com/kjvarga/sitemap_generator/issues/69) - If you were already using CarrierWave for uploads, make sure to note this line in the `carrierwave.rb` initializer above:
