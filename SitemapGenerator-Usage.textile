@@ -56,3 +56,13 @@ h3. "Eric Hochberger":http://github.com/ehoch, 300k+ urls for "The Hollywood Gos
 Since my main sitemap takes too long for Google to process, I take advantage of sitemap_generator's multiple config option.  I generate smaller sitemaps for rapidly changing content such as news.
 
 I use Heroku and S3 (via the Wave Adapter).  Due to Google's Webmaster Tools restriction that sitemap submission must be on same domain, I use 302s to point to sitemap the S3 buckets.  Google now indexes them beautifully!
+
+
+----
+h3. "Alexandru-Emil Lupu":http://github.com/alecslupu, 1200k+ urls for "Shop With Me":http://www.shop-with.me
+
+Resque task 
+
+<pre><code>
+Sitemap stats: 1,242,638 links / 25 sitemaps / 17m45s
+</code></pre>
