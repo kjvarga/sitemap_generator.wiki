@@ -4,6 +4,20 @@ Please add your name, site and how many links in your Sitemap, and, if you feel 
 
 ----
 
+h3. "Andrew Cetinick":http://github.com/acetinick, "www.sherpi.com":http://www.sherpi.com, 233,939 links, 4m40s
+
+<pre><code>
+Sitemap stats: 233,939 links / 5 sitemaps / 4m40s
+</code></pre>
+
+Rake task on Heroku to push to S3 bucket. Also added this route to my Rails app so that it would redirect the sitemaps to S3
+
+<code>
+  get '/sitemaps/:filename.xml.gz' => 'pages#sitemap'
+</code>
+
+----
+
 h3. "Adam Salter":http://github.com/adamsalter, "www.answermyoffice.com":http://www.answermyoffice.com, 72,956 links, 2m03s
 
 <pre><code>
