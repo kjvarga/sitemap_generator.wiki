@@ -80,3 +80,9 @@ Resque task
 <pre><code>
 Sitemap stats: 1,242,638 links / 25 sitemaps / 17m45s
 </code></pre>
+
+----
+
+h3. "businessprofiles":http://github.com/businessprofiles, ~130M pages indexed for the corporate registration directory, "Business Profiles":http://businessprofiles.com
+
+We store the sitemap files, which take around a week to generate, on S3 space and have Rails routes to appropriately direct requests to sitemap.xml on our primary app server. The gem allowed us to index the site much more efficiently and has resulted in improved indexation by Google of our many millions of pages.
