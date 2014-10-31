@@ -1,6 +1,7 @@
 sitemap.rb file should be in the config/
 
 In Capfile
+
 `
 require 'capistrano/sitemap_generator'
 `
