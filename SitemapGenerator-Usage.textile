@@ -86,3 +86,13 @@ Sitemap stats: 1,242,638 links / 25 sitemaps / 17m45s
 h3. "businessprofiles":http://github.com/businessprofiles, ~130M pages indexed for the corporate registration directory, "Business Profiles":http://businessprofiles.com
 
 We store the sitemap files, which take around a week to generate, on S3 space and have Rails routes to appropriately direct requests to sitemap.xml on our primary app server. The gem allowed us to index the site much more efficiently and has resulted in improved indexation by Google of our many millions of pages.
+
+----
+
+h3. "Naveed Ahmad":http://github.com/naveed-ahmad, "Epicbuzz":http://www.epicbuzz.net
+
+Simple sidekiq job ran daily and generate the sitemap of all "changes" 
+
+<pre><code>
+Sitemap stats: 51,443 links / 2 sitemaps / 1m14s
+</pre></code>
