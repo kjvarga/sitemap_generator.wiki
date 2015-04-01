@@ -96,3 +96,12 @@ Simple sidekiq job ran daily and generate the sitemap of all "changes"
 <pre><code>
 Sitemap stats: 51,443 links / 2 sitemaps / 1m14s
 </pre></code>
+
+----
+
+h3. "Diego Mayer-Cantu":http://github.com/diego-, "Inventively.com":https://inventively.com
+Like many others, we run sitemaps as a worker job on a separate server. Currently generating over 10 million links in under an hour usually.
+
+<pre><code>
+Sitemap stats: 10,942,929 links / 219 sitemaps / 42m35s
+</pre></code>
