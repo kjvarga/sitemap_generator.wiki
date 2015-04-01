@@ -99,7 +99,8 @@ Sitemap stats: 51,443 links / 2 sitemaps / 1m14s
 
 ----
 
-h3. "Diego Mayer-Cantu":http://github.com/diego-/, "Inventively.com":https://inventively.com
+h3. "Diego Mayer-Cantu":http://github.com/diego-/, "Inventively.com":https://inventively.com, 10M links
+
 Like many others, we run sitemaps as a worker job on a separate server. Currently generating over 10 million links in under an hour usually.
 
 <pre><code>
