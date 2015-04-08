@@ -2,7 +2,7 @@ I was in need of uploading the sitemap files to S3 and notify the search engines
 
 You can check the code here: https://gist.github.com/gists/1693860
 
-<pre>
+```rb
 require 'aws'
 
 class Rake::Task
@@ -60,4 +60,4 @@ Rake::Task[:'sitemap:refresh'].replace do
     SitemapGenerator::Sitemap.ping_search_engines
   end
 end
-</pre>
+```
