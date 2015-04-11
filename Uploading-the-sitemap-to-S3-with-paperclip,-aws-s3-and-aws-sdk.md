@@ -61,3 +61,7 @@ Rake::Task[:'sitemap:refresh'].replace do
   end
 end
 ```
+
+---
+
+A continuation of this: http://status203.me/2015/04/11/rails-sitemap-heroku-aws/
