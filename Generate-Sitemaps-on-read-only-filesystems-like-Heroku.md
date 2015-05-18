@@ -12,19 +12,30 @@ FOG_PROVIDER=AWS
 FOG_DIRECTORY=your-bucket
 ````
 
-Once you have Fog working, this is all it should take to make SitemapGenerator use it. 
+Alternately, you can pass in some or all of those values when you create your `S3Adapter` in the `sitemap.rb` configuration file:
+
+```ruby
+    SitemapGenerator::Sitemap.adapter = SitemapGenerator::S3Adapter.new(fog_provider: 'AWS',
+                                         aws_access_key_id: <your-access-key-id>,
+                                         aws_secret_access_key: <your-access-key>,
+                                         fog_directory: <your-bucket>,
+                                         fog_region: <needed for any region other than default, e.g. us-west-2>)
+````
+Once you have Fog working, add the following to the `sitemap.rb` configuration file: 
 ```ruby
 # Set the host name for URL creation
 SitemapGenerator::Sitemap.default_host = "http://example.com"
 # pick a place safe to write the files
 SitemapGenerator::Sitemap.public_path = 'tmp/'
-# store on S3 using Fog
+# store on S3 using Fog (pass in configuration values as shown above if needed)
 SitemapGenerator::Sitemap.adapter = SitemapGenerator::S3Adapter.new
 # inform the map cross-linking where to find the other maps
 SitemapGenerator::Sitemap.sitemaps_host = "http://#{ENV['FOG_DIRECTORY']}.s3.amazonaws.com/"
 # pick a namespace within your bucket to organize your maps
 SitemapGenerator::Sitemap.sitemaps_path = 'sitemaps/'
 ````
+
+If your bucket is in a region other than the default, your `sitemaps_host` must include the region.  For example, for a bucket named `your-bucket` in the `us-west-2` region, the `sitemaps_host` would be `http://s3-us-west-2.amazonaws.com/your-bucket/`
 
 # Using CarrierWave
 
