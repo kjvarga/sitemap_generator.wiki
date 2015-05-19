@@ -10,7 +10,8 @@ The S3Adapter now supports configurable options so you don't have to use environ
 * :fog_provider, 
 * :fog_directory, 
 * :fog_region, 
-* :fog_path_style.  
+* :fog_path_style.
+  
 Pass them in when you initialize your adapter.  You can see the code in [this issue](https://github.com/kjvarga/sitemap_generator/pull/89)
 
 An easy way to configure Fog is to set these environmental variables:
