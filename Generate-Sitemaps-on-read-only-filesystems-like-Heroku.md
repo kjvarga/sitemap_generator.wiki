@@ -10,6 +10,7 @@ AWS_ACCESS_KEY_ID=XXX
 AWS_SECRET_ACCESS_KEY=XXX
 FOG_PROVIDER=AWS
 FOG_DIRECTORY=your-bucket
+FOG_REGION=us-west-2
 ````
 
 Alternately, you can pass in some or all of those values when you create your `S3Adapter` in the `sitemap.rb` configuration file:
