@@ -2,7 +2,16 @@ To generate sitemaps on read-only filesystems (like Heroku) we generate them int
 
 # Using Fog
 
-As of 2012-07-12 SitemapGenerator includes some other adapters which you can use if you prefer not to use CarrierWave.  The **SitemapGenerator::S3Adapter** uses [Fog](https://github.com/fog/fog).  You just need to set a few environment variables to configure your S3 key, bucket etc, namely: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, FOG_PROVIDER, FOG_DIRECTORY, FOG_REGION, FOG_PATH_STYLE.  Take a look at [this issue](https://github.com/kjvarga/sitemap_generator/pull/78) for more information.  The S3Adapter now supports configurable options so you don't have to use environment variables.  The options are: :aws_access_key_id, :aws_secret_access_key, :fog_provider, :fog_directory, :fog_region, :fog_path_style.  Pass them in when you initialize your adapter.  You can see the code in [this issue](https://github.com/kjvarga/sitemap_generator/pull/89)
+As of 2012-07-12 SitemapGenerator includes some other adapters which you can use if you prefer not to use CarrierWave.  The **SitemapGenerator::S3Adapter** uses [Fog](https://github.com/fog/fog).  You just need to set a few environment variables to configure your S3 key, bucket etc, namely: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, FOG_PROVIDER, FOG_DIRECTORY, FOG_REGION, FOG_PATH_STYLE.  Take a look at [this issue](https://github.com/kjvarga/sitemap_generator/pull/78) for more information.  
+
+The S3Adapter now supports configurable options so you don't have to use environment variables.  The options are:
+* :aws_access_key_id, 
+* :aws_secret_access_key, 
+* :fog_provider, 
+* :fog_directory, 
+* :fog_region, 
+* :fog_path_style.  
+Pass them in when you initialize your adapter.  You can see the code in [this issue](https://github.com/kjvarga/sitemap_generator/pull/89)
 
 An easy way to configure Fog is to set these environmental variables:
 ```shell
@@ -20,7 +29,7 @@ Alternately, you can pass in some or all of those values when you create your `S
                                          aws_access_key_id: <your-access-key-id>,
                                          aws_secret_access_key: <your-access-key>,
                                          fog_directory: <your-bucket>,
-                                         fog_region: <needed for any region other than default, e.g. us-west-2>)
+                                         fog_region: <your-aws-region e.g. us-west-2>)
 ````
 Once you have Fog working, add the following to the `sitemap.rb` configuration file: 
 ```ruby
