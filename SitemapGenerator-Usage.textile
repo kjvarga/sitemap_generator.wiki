@@ -106,3 +106,13 @@ Like many others, we run sitemaps as a worker job on a separate server. Currentl
 <pre><code>
 Sitemap stats: 10,942,929 links / 219 sitemaps / 42m35s
 </pre></code>
+
+----
+
+h3. "Christoph Weil":https://github.com/chr1s1, "pricendo.com":http://www.pricendo.com, ~12M links
+
+Sitemap is running with a cronjob on a weekly basis. Currently we generate Sitemaps with ~12M product links using a batch size of 25k with find_each. We soon implement images as well. Great gem - we highly recommend it! 
+
+<pre><code>
+Sitemap stats: 12,140,948 links / 243 sitemaps / 176m06s
+</pre></code>
