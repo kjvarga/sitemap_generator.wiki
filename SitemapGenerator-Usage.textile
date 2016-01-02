@@ -4,6 +4,41 @@ Please add your name, site and how many links in your Sitemap, and, if you feel 
 
 ----
 
+h3. "Sambit Behera":https://github.com/34code, "bookprice.co":http://www.bookprice.co, ~280M links
+
+Produced sitemaps with more than 280M links in a matter of 4.3 hours by running the sitemap generation in parallel (parallel gem) over 4 cores.
+
+<pre><code>
+....
+Sitemap stats: 35,622,979 links / 713 sitemaps / 129m58s
+Sitemap stats: 35,622,979 links / 713 sitemaps / 130m04s
+Sitemap stats: 35,622,979 links / 713 sitemaps / 130m11s
+Sitemap stats: 35,622,979 links / 713 sitemaps / 131m18s
+....
+15460.43 real     39030.90 user     14347.09 sys
+</pre></code>
+
+<pre><code>
+Parallel.each(domains, :in_processes => 4) do |domain|
+  SitemapGenerator::Sitemap.default_host = "http://#{domain}"
+  SitemapGenerator::Sitemap.sitemaps_path = "sitemaps/#{domain}"
+  SitemapGenerator::Sitemap.adapter = SitemapGenerator::FileAdapter.new
+  SitemapGenerator::Sitemap.create do
+    add '/', changefreq: 'monthly', priority: 1.0
+    add '/signup', changefreq: 'monthly', priority: 0.8
+    add '/login', changefreq: 'monthly', priority: 0.8
+    add '/about', changefreq: 'monthly', priority: 0.8
+    add '/contact', changefreq: 'monthly', priority: 0.8
+    add '/faq', changefreq: 'monthly', priority: 0.8
+    add '/careers', changefreq: 'monthly', priority: 0.8
+    add '/privacy', changefreq: 'monthly', priority: 0.8
+    add '/terms', changefreq: 'monthly', priority: 0.8
+    add '/password_resets/new', changefreq: 'monthly', priority: 0.64
+    ...
+  end
+end
+</pre></code>
+
 h3. "Andrew Cetinick":http://github.com/acetinick, "www.sherpi.com":http://www.sherpi.com, 233,939 links, 4m40s
 
 <pre><code>
@@ -115,40 +150,5 @@ Sitemap is running with a cronjob on a weekly basis. Currently we generate Sitem
 
 <pre><code>
 Sitemap stats: 12,886,563 links / 573 sitemaps / 497m55s (incl. ~5M images)
-</pre></code>
-
-
-h3. "Sambit Behera":https://github.com/34code, "bookprice.co":http://www.bookprice.com, ~280M links
-
-Produced sitemaps with more than 280M links in a matter of 4.3 hours by running the sitemap generation in parallel (parallel gem) over 4 cores.
-
-<pre><code>
-....
-Sitemap stats: 35,622,979 links / 713 sitemaps / 129m58s
-Sitemap stats: 35,622,979 links / 713 sitemaps / 130m04s
-Sitemap stats: 35,622,979 links / 713 sitemaps / 130m11s
-Sitemap stats: 35,622,979 links / 713 sitemaps / 131m18s
-....
-15460.43 real     39030.90 user     14347.09 sys
-</pre></code>
-
-<pre><code>
-Parallel.each(domains, :in_processes => 4) do |domain|
-  SitemapGenerator::Sitemap.default_host = "http://#{domain}"
-  SitemapGenerator::Sitemap.sitemaps_path = "sitemaps/#{domain}"
-  SitemapGenerator::Sitemap.adapter = SitemapGenerator::FileAdapter.new
-  SitemapGenerator::Sitemap.create do
-    add '/', changefreq: 'monthly', priority: 1.0
-    add '/signup', changefreq: 'monthly', priority: 0.8
-    add '/login', changefreq: 'monthly', priority: 0.8
-    add '/about', changefreq: 'monthly', priority: 0.8
-    add '/contact', changefreq: 'monthly', priority: 0.8
-    add '/faq', changefreq: 'monthly', priority: 0.8
-    add '/careers', changefreq: 'monthly', priority: 0.8
-    add '/privacy', changefreq: 'monthly', priority: 0.8
-    add '/terms', changefreq: 'monthly', priority: 0.8
-    add '/password_resets/new', changefreq: 'monthly', priority: 0.64
-  end
-end
 </pre></code>
 
