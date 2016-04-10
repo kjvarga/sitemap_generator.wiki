@@ -82,7 +82,7 @@ In this example we are uploading to S3 using Fog.  (I didn't have any success us
     # config/initializers/carrierwave.rb
     CarrierWave.configure do |config|
       config.cache_dir = "#{Rails.root}/tmp/"
-      config.storage = :fog
+      config.storage = 'fog/aws'
       config.permissions = 0666
       config.fog_credentials = {
         :provider               => 'AWS',
