@@ -1,6 +1,6 @@
 I was in need of uploading the sitemap files to S3 and notify the search engines of the file location, but I was using paperclip, aws-s3 and aws-sdk so installing carrierwave was not really a nice way to go, also I didn't want to alter the behavior of the gem, so I ended writing a rake task file that handle all of that, hopefully if you ran into my situation you will be able to pick my code and perhaps to improve it.
 
-You can check the code here: https://gist.github.com/gists/1693860
+You can check the code here: https://gist.github.com/gists/1693860 (link is dead)
 
 ```rb
 require 'aws'
