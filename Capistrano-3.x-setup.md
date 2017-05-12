@@ -15,5 +15,5 @@ gem 'sitemap_generator' # require should be true, and it should be in production
 then run
 
 `
-cap production deploy:sitemap:create
+cap production sitemap:create
 `
