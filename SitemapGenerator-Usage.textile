@@ -124,12 +124,12 @@ We store the sitemap files, which take around a week to generate, on S3 space an
 
 ----
 
-h3. "Naveed Ahmad":http://github.com/naveed-ahmad, "Epicbuzz":http://www.epicbuzz.net
+h3. "Naveed Ahmad":http://github.com/naveed-ahmad, "FunTraker":http://www.funtraker.com
 
 Simple sidekiq job ran daily and generate the sitemap of all "changes" 
 
 <pre><code>
-Sitemap stats: 51,443 links / 2 sitemaps / 1m14s
+Sitemap stats: 2,607,677 links / 56 sitemaps / 15m11s
 </pre></code>
 
 ----
