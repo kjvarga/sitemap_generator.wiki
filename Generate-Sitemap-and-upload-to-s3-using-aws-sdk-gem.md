@@ -1,4 +1,4 @@
-# Using Aws SDK
+# Using AWS SDK
 
 Add aws-sdk to Gemfile
 
@@ -69,6 +69,7 @@ and
 
 Run command to create sitemap from your project folder.
 
+
     rake sitemap:create                              # Generate sitemaps but don't ping search engines
 
 
@@ -76,3 +77,10 @@ Run command to update sitemap from your project folder.
 
     rake sitemap:refresh                              # Generate sitemaps but don't ping search engines
 
+## Output:
+
+sitemap zip file will be created on aws s3 and will be available at 
+    
+http://s3.ap-south-1.amazonaws.com/example-bucket-name/sitemaps/sitemap.xml.gz
+
+Please let me know if you have any questions.
