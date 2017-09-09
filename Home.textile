@@ -3,3 +3,6 @@
 [[Generate Sitemaps on read only filesystems like Heroku]] - Setup SitemapGenerator to upload sitemaps to a remote server
 
 [[Multilingual setup]] - How to setup sitemap generation on multilingual site on nginx
+
+"Generate Sitemap and Upload to Aws s3 using aws-sdk gem":https://github.com/kjvarga/sitemap_generator/wiki/Generate-Sitemap-and-upload-to-s3-using-aws-sdk-gem - Setup sitemap generator on s3 with aws-sdk gem
+
