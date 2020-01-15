@@ -152,3 +152,59 @@ Sitemap is running with a cronjob on a weekly basis. Currently we generate Sitem
 Sitemap stats: 12,886,563 links / 573 sitemaps / 497m55s (incl. ~5M images)
 </pre></code>
 
+---
+
+h3. Jack Kinsella. Been using this gem for perhaps seven years to power my law notes business "Oxbridge Notes":https://www.oxbridgenotes.co.uk/
+
+```ruby
+class GenerateSitemapService
+  # Without this, the `x_url` helpers are only available through the `linkset` instance
+  include Rails.application.routes.url_helpers
+
+  def initialize(linkset, default_store: 'gb')
+    @linkset = linkset
+    @store = default_store
+  end
+
+  def run
+    add_gb_specific_pages
+    add_australia_specific_pages # not shown
+    ...
+  end
+
+  private 
+
+  attr_accessor :store
+ 
+  def add_gb_specific_pages
+    self.store = 'gb'
+
+    Product.active.in_store(store).find_each do |product|
+      add product_path(tutor), lastmod: product.updated_at
+    end
+    ...
+  end
+
+
+  def add(url, options = {})
+    defaults = {
+      # This is set by default, but I have no idea how often my site changes,
+      # so I'll using :lastmod instead.
+      changefreq: nil,
+      host: host_based_on_store
+    }
+
+    linkset.add url, defaults.merge(options)
+  end
+
+  def host_based_on_store
+    HostDeterminer.for_store(store) # returns something like https://www.example.com
+  end
+end
+
+SitemapGenerator::Sitemap.create do
+  # The sitemap variable is explicitly made available by the library
+  # maintainers within the `create` scope
+  GenerateSitemapService.new(sitemap).call
+end
+```
