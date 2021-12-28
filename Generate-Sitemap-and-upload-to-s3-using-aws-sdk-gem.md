@@ -84,3 +84,14 @@ sitemap zip file will be created on aws s3 and will be available at
 http://s3.ap-south-1.amazonaws.com/example-bucket-name/sitemaps/sitemap.xml.gz
 
 Please let me know if you have any questions.
+
+## Bucket configuration
+
+Ensure your S3 bucket has the following permissions otherwise uploading the sitemap might result in `Aws::S3::Errors::AccessDenied`.
+
+* `s3:PutObject`
+* `s3:GetObject`
+* `s3:DeleteObject`
+* `s3:PutObjectAcl`
+
+The last one, `s3:PutObjectAcl`, is required to change the object's permissions to public read.
