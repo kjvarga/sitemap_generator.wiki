@@ -208,3 +208,7 @@ SitemapGenerator::Sitemap.create do
   GenerateSitemapService.new(sitemap).call
 end
 ```
+
+h3. Boris Tveritnev, "ladendirekt.de":https://ladendirekt.de. ~30M links.
+
+We're running sitemaps generation in four independently running tasks, each of which takes ~1h. Uploading them to the DO Spaces block storage (via S3 client) and proxying requests with nginx.
