@@ -209,6 +209,8 @@ SitemapGenerator::Sitemap.create do
 end
 ```
 
-h3. Boris Tveritnev, "ladendirekt.de":https://ladendirekt.de. ~30M links.
+h3. Boris Tveritnev, "ladendirekt.de":https://ladendirekt.de. ~30M links, "gtin-lookup.com":gtin-lookup.com. ~80M links.
 
-We're running sitemaps generation in four independently running tasks, each of which takes ~1h. Uploading them to the DO Spaces block storage (via S3 client) and proxying requests with nginx.
+We're running sitemaps generation for ladendirekt.de in four independently running tasks, each of which takes ~1h. Uploading them to the block storage (via S3 client) and proxying requests with nginx.  
+
+Generating gtin-lookup.com takes a tad longer: ~5 hrs. The rest is the same: S3 to block storage + nginx to proxy requests.
